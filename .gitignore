@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+config.json
+*.pdf
+*.xlsx
+.vscode/
+.idea/
+venv/
+env/
+*.log
