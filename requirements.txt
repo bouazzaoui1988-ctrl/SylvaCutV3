@@ -1,0 +1,8 @@
+PyQt6
+SQLAlchemy
+psycopg2
+num2words
+xlsxwriter
+pandas
+openpyxl
+PyInstaller

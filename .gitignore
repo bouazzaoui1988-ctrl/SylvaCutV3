@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+
+# Sensitive Data
+config.json
+
+# Build and Distribution
+dist/
+build/
+*.spec
+*.exe
+
+# Temporary and Report files
+*.pdf
+*.csv
+*.xlsx
+.vscode/
