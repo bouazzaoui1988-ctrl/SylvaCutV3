@@ -571,10 +571,7 @@ class ReportPage(QWidget):
         document.setHtml(html)
         
         painter = QPainter(printer)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         
-        # Calculate scale factor
-        rect_pixels = printer.pageRect(QPrinter.Unit.DevicePixel)
         rect_points = printer.pageRect(QPrinter.Unit.Point)
         
         scale_x = rect_pixels.width() / rect_points.width() if rect_points.width() > 0 else 1.0
