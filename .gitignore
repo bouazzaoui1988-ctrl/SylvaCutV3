@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Distribution / Build
+dist/
+build/
+*.spec
+
+# Database & Config
+config.json
+*.db
+*.sqlite
+
+# Local backups or generated files
+*.pdf
+*.xlsx
+.idea/
+.vscode/
