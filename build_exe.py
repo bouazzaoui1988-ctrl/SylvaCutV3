@@ -27,7 +27,7 @@ def build():
         '--clean',                      # Clean cache before building
         
         # Add assets folder: source_path;dest_path (separator is ; on Windows)
-        f'--add-data={assets_path};assets',
+        f'--add-data={assets_path}{os.pathsep}assets',
         
         # Hidden imports often missed by PyInstaller
         '--hidden-import=sqlalchemy.sql.default_comparator',

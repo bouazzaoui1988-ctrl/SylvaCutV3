@@ -573,6 +573,7 @@ class ReportPage(QWidget):
         painter = QPainter(printer)
         
         rect_points = printer.pageRect(QPrinter.Unit.Point)
+        rect_pixels = printer.pageRect(QPrinter.Unit.DevicePixel)
         
         scale_x = rect_pixels.width() / rect_points.width() if rect_points.width() > 0 else 1.0
         scale_y = rect_pixels.height() / rect_points.height() if rect_points.height() > 0 else 1.0
