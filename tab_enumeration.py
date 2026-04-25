@@ -1,5 +1,6 @@
 import re
 import os
+import sys
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QGridLayout, QDateEdit, QLineEdit, QLabel,
                              QTextEdit, QTableWidget, QHeaderView, QHBoxLayout, QComboBox, QCheckBox,
                              QDoubleSpinBox, QSpinBox, QPushButton, QTableWidgetItem, 
@@ -11,6 +12,14 @@ from sqlalchemy.orm import sessionmaker
 from models import engine, Permit, EnumerationSubject
 
 Session = sessionmaker(bind=engine)
+
+def resource_path(relative_path):
+    """ Get absolute path to resource, works for dev and for PyInstaller """
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 class AddSubjectDialog(QDialog):
     def __init__(self, parent=None):
@@ -360,7 +369,7 @@ class EnumerationTab(QWidget):
         file_path = f"محضر_التعداد_{pv_num}.pdf"
         
         # Logo Path
-        logo_path = os.path.abspath(os.path.join(os.path.dirname(__file__), 'assets', 'logo.png'))
+        logo_path = resource_path(os.path.join("assets", "logo.png"))
         logo_path = logo_path.replace('\\', '/')
 
         progress = QProgressDialog("جاري إنشاء ملف PDF...", "إلغاء", 0, 0, self)
@@ -640,7 +649,7 @@ class EnumerationTab(QWidget):
         file_path = f"محضر_المعاينة_{pv_num}.pdf"
         
         # Logo Path
-        logo_path = os.path.abspath(os.path.join(os.path.dirname(__file__), 'assets', 'logo.png'))
+        logo_path = resource_path(os.path.join("assets", "logo.png"))
         logo_path = logo_path.replace('\\', '/')
 
         progress = QProgressDialog("جاري إنشاء ملف PDF...", "إلغاء", 0, 0, self)

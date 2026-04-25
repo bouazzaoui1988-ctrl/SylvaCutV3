@@ -5,10 +5,19 @@ from PyQt6.QtWidgets import (QWidget, QLabel, QVBoxLayout, QTableWidget,
 from PyQt6.QtCore import Qt, QTimer, QDate, QSize
 from PyQt6.QtGui import QIcon
 import os
+import sys
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy import extract
 from models import engine, Permit, Commune
 from autorisation_detail_dialog import AutorisationDetailDialog
+
+def resource_path(relative_path):
+    """ Get absolute path to resource, works for dev and for PyInstaller """
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 Session = sessionmaker(bind=engine)
 
@@ -88,7 +97,7 @@ class AddDecisionDialog(QDialog):
         # Buttons
         btn_layout = QHBoxLayout()
         btn_save = QPushButton("حفظ المقرر")
-        logo_path = os.path.join(os.path.dirname(__file__), "assets", "logo.png")
+        logo_path = resource_path(os.path.join("assets", "logo.png"))
         if os.path.exists(logo_path):
             btn_save.setIcon(QIcon(logo_path))
             btn_save.setIconSize(QSize(20, 20))
@@ -265,7 +274,7 @@ class AutorisationPage(QWidget):
         header_layout.addStretch()
         
         add_btn = QPushButton("إضافة مقرر")
-        logo_path = os.path.join(os.path.dirname(__file__), "assets", "logo.png")
+        logo_path = resource_path(os.path.join("assets", "logo.png"))
         if os.path.exists(logo_path):
             add_btn.setIcon(QIcon(logo_path))
             add_btn.setIconSize(QSize(20, 20))

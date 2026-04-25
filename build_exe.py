@@ -19,6 +19,11 @@ def build():
         os.makedirs(assets_path, exist_ok=True)
 
     # PyInstaller arguments
+    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'config.json')
+    if not os.path.exists(config_path):
+        print(f"Error: config.json not found at {config_path}. Put config.json in the project root.")
+        sys.exit(1)
+
     args = [
         'main.py',                      # Your entry point script
         '--name=SylvaCut',              # Name of the executable
@@ -28,6 +33,9 @@ def build():
         
         # Add assets folder: source_path;dest_path (separator is ; on Windows)
         f'--add-data={assets_path}{os.pathsep}assets',
+        
+        # Add config.json so the onefile app can load it from the temp bundle
+        f'--add-data={config_path}{os.pathsep}.',
         
         # Hidden imports often missed by PyInstaller
         '--hidden-import=sqlalchemy.sql.default_comparator',

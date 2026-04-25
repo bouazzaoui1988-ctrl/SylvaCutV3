@@ -9,10 +9,25 @@ Base = declarative_base()
 
 # Database connection string - update with your PostgreSQL details
 if getattr(sys, 'frozen', False):
-    base_dir = os.path.dirname(sys.executable)
+    if hasattr(sys, '_MEIPASS'):
+        base_dir = sys._MEIPASS
+        config_path = os.path.join(base_dir, 'config.json')
+        if not os.path.exists(config_path):
+            base_dir = os.path.dirname(sys.executable)
+            config_path = os.path.join(base_dir, 'config.json')
+    else:
+        base_dir = os.path.dirname(sys.executable)
+        config_path = os.path.join(base_dir, 'config.json')
 else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
-config_path = os.path.join(base_dir, 'config.json')
+    config_path = os.path.join(base_dir, 'config.json')
+
+if not os.path.exists(config_path):
+    raise FileNotFoundError(
+        f"Configuration file not found: {config_path}. "
+        "Place config.json next to the executable or rebuild with the config bundled."
+    )
+
 with open(config_path, 'r') as f:
     config = json.load(f)
 
